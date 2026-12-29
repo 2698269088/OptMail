@@ -1,0 +1,68 @@
+# OptMail 邮件插件配置文件
+
+settings:
+  # 每位玩家收件箱最多保存的邮件数量（达到上限时需先清理收件箱才能继续收信）
+  max-mails-per-player: 200
+  # 邮件正文最大字符数
+  max-content-length: 500
+  # 玩家发送邮件的冷却时间（秒），拥有 optmail.admin 权限的玩家无视冷却
+  send-cooldown-seconds: 5
+  # 超过指定天数、已读且没有未领取附件的邮件会被自动清理；设为 0 则不自动清理
+  # 注意：含未领取附件的邮件永远不会被自动清理，防止物品丢失
+  expire-days: 30
+  # 自动清理过期邮件的执行间隔（小时）
+  cleanup-interval-hours: 24
+  # 系统/管理员代发邮件显示的发件人名称
+  system-sender-name: "系统邮局"
+  # 玩家进入服务器时是否提醒未读邮件和未领取的附件
+  login-reminder: true
+  # 收到新邮件时是否播放提示音
+  notify-sound: true
+
+gui:
+  inbox-title: "&8我的邮箱 &7(%page%/%pages%)"
+  admin-inbox-title: "&8邮箱: %player% (%page%/%pages%)"
+  detail-title: "&8邮件详情 #%id%"
+  compose-title: "&8写信 - 物品放入第一排"
+  # 写信界面第一排（共 9 格）允许放置附件的格数，范围 1~9
+  compose-slots: 9
+
+# 消息留言机制配置
+# 说明：拥有 optmail.admin 权限的玩家（或使用 /optmail note 命令发送）不受以下任何字数、容量、冷却、仅离线、禁止自留言限制
+note:
+  # 是否开启留言功能
+  enabled: true
+  # 普通玩家是否只能给离线玩家发送留言（true 时对方在线会提示直接交流；管理员无视此限制）
+  offline-only: true
+  # 聊天留言每条最大字数（按 Unicode 字符计，中文/英文均算 1 字）
+  chat-max-length: 50
+  # 屏幕留言每条最大字数
+  screen-max-length: 10
+  # 每个玩家最多保存多少条未展示的留言（达到上限后普通玩家无法继续给他留言）
+  max-per-player: 5
+  # 同一个发送者给同一个目标最多保留多少条未展示留言（0 表示不单独限制，只受上方总人数上限约束）
+  max-per-sender-to-target: 0
+  # 普通玩家发送留言的冷却时间（秒），设为 0 表示无冷却
+  send-cooldown-seconds: 0
+  # 是否允许普通玩家给自己留言
+  allow-self: false
+  # 玩家上线后第一条留言的展示延迟（秒），建议保留 1 秒以免刚进服时标题/界面尚未加载完成
+  first-delay-seconds: 1
+  # 多条留言之间的展示间隔（秒）
+  interval-seconds: 5
+  # 屏幕留言的展示位置：TITLE = 屏幕正中央大标题（副标题显示发送者），ACTION_BAR = 物品栏上方提示栏
+  screen-mode: TITLE
+  # TITLE 模式的淡入、停留、淡出时间（毫秒），建议停留时间小于间隔时间以免重叠
+  title-fade-in-ms: 500
+  title-stay-ms: 3500
+  title-fade-out-ms: 500
+  # 是否允许留言内容中使用 & 颜色代码（false 时会将 & 转为全角防止颜色注入）
+  allow-color-codes: true
+  # 未展示留言的有效期（天），超时未上线展示将被自动清理；0 表示永不过期
+  expire-days: 0
+  # 展示留言时是否播放提示音效
+  play-sound: true
+  # 提示音效名称（Paper/Bukkit 的 Sound 枚举名）
+  sound: "BLOCK_NOTE_BLOCK_PLING"
+  # 管理员通过 /optmail note 发送留言时显示的发件人名称
+  system-sender-name: "系统邮局"

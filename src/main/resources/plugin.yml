@@ -1,0 +1,37 @@
+name: OptMail
+description: 支持物品附件与离线邮件的轻量级邮件插件
+version: '${version}'
+
+main: top.mcocet.optMail.OptMail
+api-version: '1.20'
+folia-supported: true
+load: POSTWORLD
+
+authors: [ MCOCET ]
+website: https://home.mcocet.top
+
+commands:
+  omail:
+    description: 邮件主命令，管理、查看或发送你的邮件
+    usage: /omail [help|inbox|send|compose|read|claim|delete|clear|note]
+    aliases: [ om ]
+  optmail:
+    description: OptMail 管理员命令
+    usage: /optmail <help|reload|send|sendall|sendonline|compose|view|delete|clear|note>
+
+permissions:
+  optmail.use:
+    description: 允许使用 /omail 查看和管理自己的邮件
+    default: true
+  optmail.note.use:
+    description: 允许使用 /omail note 给离线玩家发送聊天或屏幕留言
+    default: true
+  optmail.send:
+    description: 允许使用 /omail 发送纯文本邮件
+    default: true
+  optmail.send.attach:
+    description: 允许发送带有物品附件的邮件
+    default: true
+  optmail.admin:
+    description: 允许使用 /optmail 管理员命令
+    default: op
